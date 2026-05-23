@@ -1876,7 +1876,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.querySelectorAll('.hero-stat h3 span').forEach((el, i) => {
-                        const targets = ['20+', '4K', '∞', '...'];
+                        const targets = ['20+', '4K', '∞'];
                         if (targets[i]) el.textContent = targets[i];
                     });
                     statObserver.unobserve(entry.target);
