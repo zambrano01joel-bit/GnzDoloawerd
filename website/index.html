@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Cloudflare Web Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d8f3b69b3d4f4ab1b35850a800888c04"}'></script>
+    <!-- End Cloudflare Web Analytics -->
     <style>
         /* ── Reset & Base ── */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -988,6 +991,36 @@
             font-weight: 700;
         }
 
+        .download-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            margin-bottom: 4px;
+        }
+        .dl-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 16px;
+            background: rgba(77,196,254,0.04);
+            border: 1px solid rgba(77,196,254,0.1);
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .dl-counter:hover {
+            background: rgba(77,196,254,0.08);
+            border-color: rgba(77,196,254,0.2);
+        }
+        .dl-fire { font-size: 0.85rem; }
+        .dl-label { color: var(--text-muted); font-size: 0.72rem; }
+        #downloadCountSmall {
+            font-weight: 600;
+            color: var(--accent-start);
+        }
+
         .download-note {
             text-align: center;
             margin-top: 40px;
@@ -1198,8 +1231,7 @@
                             Ver en GitHub
                             <span class="icon-wrap">↗</span>
                         </a>
-                    </div>
-                    <div class="hero-stats reveal visible">
+                    </div>                        <div class="hero-stats reveal visible">
                         <div class="hero-stat">
                             <h3><span>20+</span></h3>
                             <p>Plataformas soportadas</p>
@@ -1211,6 +1243,10 @@
                         <div class="hero-stat">
                             <h3><span>∞</span></h3>
                             <p>Descargas simultáneas</p>
+                        </div>
+                        <div class="hero-stat" id="heroStatDownloads">
+                            <h3><span id="downloadCount">...</span></h3>
+                            <p>Descargas totales</p>
                         </div>
                     </div>
                 </div>
@@ -1619,10 +1655,17 @@
                     <div class="download-card-icon">🪟</div>
                     <h3>Windows</h3>
                     <p class="version">v15.0 — Último release en GitHub</p>
-                    <a href="/download/windows" class="btn btn-primary">
+                    <a href="/download/windows" class="btn btn-primary" id="downloadBtn">
                         Descargar .exe
                         <span class="icon-wrap">↓</span>
                     </a>
+                    <div class="download-stats" id="downloadStats">
+                        <span class="dl-counter">
+                            <span class="dl-fire">🔥</span>
+                            <span id="downloadCountSmall">0</span>
+                            <span class="dl-label">descargas</span>
+                        </span>
+                    </div>
                     <ul class="download-card-features">
                         <li>Interfaz gráfica completa</li>
                         <li>Extensión de navegador incluida</li>
@@ -1833,8 +1876,8 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.querySelectorAll('.hero-stat h3 span').forEach((el, i) => {
-                        const targets = ['20+', '4K', '∞'];
-                        el.textContent = targets[i];
+                        const targets = ['20+', '4K', '∞', '...'];
+                        if (targets[i]) el.textContent = targets[i];
                     });
                     statObserver.unobserve(entry.target);
                 }
@@ -1843,6 +1886,41 @@
 
         const heroStats = document.querySelector('.hero-stats');
         if (heroStats) statObserver.observe(heroStats);
+
+        // ── Download Counter: GitHub API ──
+        async function fetchDownloadCount() {
+            try {
+                const res = await fetch('https://api.github.com/repos/zambrano01joel-bit/GnzDoloawerd/releases/latest', {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const count = data.assets?.reduce((sum, asset) => sum + (asset.download_count || 0), 0) || 0;
+
+                const heroEl = document.getElementById('downloadCount');
+                const smallEl = document.getElementById('downloadCountSmall');
+
+                if (count >= 1000000) {
+                    heroEl.textContent = (count / 1000000).toFixed(1).replace('.0', '') + 'M';
+                } else if (count >= 1000) {
+                    heroEl.textContent = (count / 1000).toFixed(1).replace('.0', '') + 'K';
+                } else {
+                    heroEl.textContent = count;
+                }
+
+                if (smallEl) {
+                    smallEl.textContent = count.toLocaleString('es-ES');
+                }
+            } catch (e) {
+                console.warn('No se pudo obtener el contador de descargas');
+                const heroEl = document.getElementById('downloadCount');
+                if (heroEl) heroEl.textContent = '—';
+            }
+        }
+
+        fetchDownloadCount();
+        // Refresh every 5 minutes
+        setInterval(fetchDownloadCount, 300000);
     </script>
 </body>
 </html>
