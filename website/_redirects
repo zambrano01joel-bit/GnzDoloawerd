@@ -1,5 +1,6 @@
 # Redirección para SPA (single page app)
 /*  /index.html  200
 
-# Los enlaces de descarga redirigirán a GitHub Releases cuando estén listos
-# /download/windows  https://github.com/GnzDev/Doloawerd/releases/latest 301
+# Redirecciones de descarga a GitHub Releases
+/download/windows  https://github.com/zambrano01joel-bit/GnzDoloawerd/releases/latest  301
+/download  https://github.com/zambrano01joel-bit/GnzDoloawerd/releases/latest  301
