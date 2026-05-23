@@ -1,0 +1,26 @@
+# Dependencias GnzDownload Manager v12
+
+# Red y API
+aiohttp>=3.9
+requests>=2.31.0
+Flask>=3.0
+
+# Interfaz Gráfica
+customtkinter>=5.2
+darkdetect>=0.8
+CTkMessagebox>=2.7
+Pillow>=10.0
+
+# Utilidades del Sistema
+pyperclip>=1.8
+pystray>=0.19
+tksvg>=0.7.4
+cairosvg>=2.9
+
+# Motores de Descarga y Extracción
+yt-dlp>=2024.4.9
+playwright>=1.40
+mega.py>=1.0.8
+# libtorrent: Recomendado para soporte BitTorrent
+# En Windows: pip install libtorrentx (o descargar binario si falla)
+libtorrent>=2.0.9

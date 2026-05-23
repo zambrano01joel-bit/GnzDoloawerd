@@ -34,3 +34,6 @@ mega_*.pkl
 
 # Logs
 *.log
+
+# Windows reserved names (git can't index these)
+nul

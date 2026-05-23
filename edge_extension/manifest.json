@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "Doloawerd Download Helper",
+  "version": "1.0",
+  "description": "Una potente extensión de navegador para capturar flujos de video (HLS/DASH) y descargar diversos medios, con capacidades de detección avanzadas.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "declarativeNetRequest",
+    "tabs",
+    "unlimitedStorage",
+    "alarms",
+    "webRequest",
+    "downloads",
+    "webNavigation",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_media_search.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["youtube_integration.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.x.com/*", "*://*.twitter.com/*"],
+      "js": ["x_integration.js"],
+      "run_at": "document_idle"
+    },
+        {
+      "matches": ["*://*.animeav1.com/*"],
+      "js": ["animeav1_integration.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://voe.sx/*",
+        "*://*.voe.sx/*",
+        "*://bryantenunder.com/*",
+        "*://hqq.ac/*",
+        "*://netu.tv/*",
+        "*://streamwish.com/*",
+        "*://streamwish.to/*",
+        "*://awish.pro/*",
+        "*://wishembed.com/*",
+        "*://doodstream.com/*",
+        "*://dood.to/*",
+        "*://dood.ws/*",
+        "*://mixdrop.ag/*",
+        "*://mixdrop.co/*",
+        "*://mixdrop.to/*",
+        "*://filemoon.sx/*",
+        "*://filemoon.to/*"
+      ],
+      "js": ["antibot_integration.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/16x16.png",
+      "32": "assets/icons/32x32.png",
+      "48": "assets/icons/48x48.png",
+      "128": "assets/icons/128x128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/16x16.png",
+    "48": "assets/icons/48x48.png",
+    "128": "assets/icons/128x128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["deepsearch.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": []
+  }
+}

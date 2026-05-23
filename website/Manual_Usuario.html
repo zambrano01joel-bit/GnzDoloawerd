@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario Pro - Doloawerd Media Suite (v15.0)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #38bdf8;
+            --accent: #f43f5e;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        header { 
+            text-align: center; 
+            margin-bottom: 60px; 
+            padding-bottom: 40px; 
+            border-bottom: 1px solid #334155;
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .badge-new {
+            background: linear-gradient(135deg, var(--accent), #f97316);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--text-muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.2rem; color: var(--text-muted); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .card { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 16px; 
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card h2 { color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .card h3 { 
+            color: var(--secondary); 
+            margin-bottom: 10px; 
+            margin-top: 20px; 
+            font-size: 1.1rem;
+        }
+
+        .feature-list { list-style: none; }
+        .feature-list li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted); }
+        .feature-list li::before { content: "✓"; color: var(--success); font-weight: bold; }
+
+        section { margin-bottom: 60px; }
+        .section-title { font-size: 2rem; margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 15px; display: flex; align-items: center; gap: 10px; }
+
+        /* Estilo para Atajos */
+        .shortcuts {
+            background: #00000040;
+            padding: 20px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .shortcut-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #ffffff10; }
+        kbd {
+            background: #475569;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 0 #1e293b;
+            color: #fff;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 6px solid var(--secondary);
+            margin: 30px 0;
+        }
+
+        .pro-tip {
+            background: #10b98120;
+            border: 1px solid #10b98140;
+            padding: 20px;
+            border-radius: 12px;
+            color: #d1fae5;
+            margin-top: 20px;
+        }
+
+        .warn-box {
+            background: #f59e0b20;
+            border: 1px solid #f59e0b40;
+            padding: 20px;
+            border-radius: 12px;
+            color: #fef3c7;
+            margin: 20px 0;
+        }
+
+        .step-list { list-style: none; counter-reset: step; }
+        .step-list li { 
+            counter-increment: step; 
+            margin-bottom: 15px; 
+            padding-left: 40px; 
+            position: relative;
+            color: var(--text-muted);
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        footer { text-align: center; padding-top: 50px; color: var(--text-muted); border-top: 1px solid #334155; }
+        
+        .version-history {
+            background: #00000030;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .version-item {
+            padding: 12px 16px;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 12px;
+            background: #ffffff08;
+            border-radius: 0 8px 8px 0;
+        }
+        .version-item h4 { color: var(--secondary); margin-bottom: 5px; }
+        .version-item p { color: var(--text-muted); font-size: 0.9rem; }
+        .version-item .tag { 
+            display: inline-block; 
+            background: var(--primary); 
+            color: white; 
+            padding: 1px 8px; 
+            border-radius: 10px; 
+            font-size: 0.7rem; 
+            font-weight: 700;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Versión 15.0 Definitiva</div>
+            <h1>Doloawerd Media Suite</h1>
+            <p class="subtitle">Guía de Usuario Profesional para Extracción Masiva de Medios</p>
+        </header>
+
+        <!-- NOVEDADES V15 -->
+        <section id="novedades">
+            <h2 class="section-title">🚀 Novedades v15.0</h2>
+            
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>🔴 Grabación de Streams en Vivo <span class="badge-new">Nuevo</span></h3>
+                <ul class="feature-list">
+                    <li><strong>Soporte para Twitch, Kick y YouTube Live:</strong> El gestor detecta automáticamente streams en vivo y los marca como <em>"En Vivo"</em>.</li>
+                    <li><strong>Grabación sin límite de tiempo:</strong> El stream se graba hasta que lo detengas manualmente.</li>
+                    <li><strong>Recuperación de datos:</strong> Si cancelas una grabación en vivo, los datos capturados hasta ese momento se conservan como "Completada".</li>
+                    <li><strong>Indicador visible:</strong> Los streams en vivo muestran un estado especial <span style="color: var(--danger); font-weight: bold;">🔴 En Vivo</span> en la interfaz.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>🔍 Escaneo Profundo de Sitios <span class="badge-new">Nuevo</span></h3>
+                <ul class="feature-list">
+                    <li><strong>Deep Scan 2.0:</strong> Escanea recursivamente iframes, scripts y reproductores embebidos hasta 2 niveles de profundidad.</li>
+                    <li><strong>JS Unpacker:</strong> Desofusca automáticamente código JavaScript empaquetado (Packer) para extraer URLs ocultas.</li>
+                    <li><strong>Detección multi-formato:</strong> Encuentra streams HLS (m3u8), MPEG-DASH (mpd) y videos MP4 directos.</li>
+                    <li><strong>Acceso desde el botón "Escanear sitio":</strong> En la barra de herramientas, haz clic en "Escanear sitio" e ingresa la URL.</li>
+                </ul>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🌐 Nuevos Resolvers de Anime</h3>
+                    <ul class="feature-list">
+                        <li><strong>NekoAnime:</strong> Extrae HLS mediante POST con nekocode.</li>
+                        <li><strong>TryEmbed:</strong> Resuelve streams con API stream_data + tokens.</li>
+                        <li><strong>Hianime.ms:</strong> Extrae servidores embebidos automáticamente.</li>
+                        <li><strong>HentaiLA:</strong> Resuelve mirrors priorizando mejor servidor.</li>
+                        <li><strong>Playnixes / hglamioz:</strong> HLS provider con protección Cloudflare.</li>
+                        <li><strong>Anime-Planet:</strong> Redirige automáticamente a YouTube.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🧩 Puente de Mensajería Nativa</h3>
+                    <ul class="feature-list">
+                        <li><strong>Comunicación directa:</strong> La extensión del navegador se comunica con el gestor mediante Native Messaging.</li>
+                        <li><strong>Bridge bidireccional:</strong> Envía URLs y recibe estados de descarga sin pasar por HTTP.</li>
+                        <li><strong>Registro automático:</strong> Ejecuta <code>python native_messaging/register_host.py</code> para activarlo.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- REDES SOCIALES -->
+        <section id="social-download">
+            <h2 class="section-title">📱 Descarga en Redes Sociales</h2>
+            <p>Ahora puedes descargar videos directamente desde la interfaz de tus redes favoritas. Busca el botón púrpura de <strong>Doloawerd</strong> integrado nativamente.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🖥️ YouTube</h3>
+                    <ul class="feature-list">
+                        <li>Botón integrado en la barra de acciones debajo del video.</li>
+                        <li>Menú desplegable con opciones: Video (MP4) y Audio (MP3).</li>
+                        <li>Usa yt-dlp con cliente Android para evitar limitaciones de velocidad.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🐦 X / Twitter</h3>
+                    <ul class="feature-list">
+                        <li>Botón integrado en los botones de interacción del tweet.</li>
+                        <li>Descarga el video en máxima calidad disponible.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎬 TikTok / Instagram</h3>
+                    <ul class="feature-list">
+                        <li><strong>Inyección Universal:</strong> La extensión detecta automáticamente plataformas soportadas.</li>
+                        <li>Botón dinámico que aparece junto al contenido multimedia.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎞️ AnimeAV1</h3>
+                    <ul class="feature-list">
+                        <li>Botón de descarga directa en el reproductor de AnimeAV1.</li>
+                        <li>Captura automática del stream HLS.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNCIONALIDADES PRINCIPALES -->
+        <section id="features">
+            <h2 class="section-title">⚡ Funcionalidades Principales</h2>
+            <div class="grid">
+                <div class="card">
+                    <h2>🚀 Descarga Ultra-Rápida</h2>
+                    <ul class="feature-list">
+                        <li>Segmentación multihilo con hasta 16 segmentos simultáneos.</li>
+                        <li>Reanudación inteligente de descargas fallidas (resume automático).</li>
+                        <li>Límite de velocidad configurable (KB/s).</li>
+                        <li>Hasta 32 descargas simultáneas configurables.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h2>🎬 Captura de Video</h2>
+                    <ul class="feature-list">
+                        <li>Soporte para HLS (m3u8), MPEG-DASH (mpd) y formatos directos.</li>
+                        <li>Ensamblado automático con FFmpeg.</li>
+                        <li>Detección profunda en reproductores embebidos.</li>
+                        <li>Grabación de streams en vivo (Twitch, Kick, YouTube Live).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h2>📄 Documentos Pro</h2>
+                    <ul class="feature-list">
+                        <li>Motor "Aislamiento Nuclear Pro" para Scribd.</li>
+                        <li>Captura de PDF sin anuncios ni banners de cookies.</li>
+                        <li>Instalación automática de Playwright + Chromium si es necesario.</li>
+                        <li>Renderizado de alta fidelidad en documentos largos.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h2>🔗 Soporte Multi-Protocolo</h2>
+                    <ul class="feature-list">
+                        <li><strong>HTTP/HTTPS:</strong> Descarga directa con resume.</li>
+                        <li><strong>FTP:</strong> Descarga desde servidores FTP anónimos.</li>
+                        <li><strong>Mega.nz:</strong> Descarga cifrada con mega.py.</li>
+                        <li><strong>1Fichier:</strong> Soporte para API Key premium.</li>
+                        <li><strong>BitTorrent:</strong> Enlaces magnet y archivos .torrent.</li>
+                        <li><strong>yt-dlp:</strong> YouTube, Twitter, Instagram, TikTok, Vimeo, Twitch, Dailymotion, etc.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📦 Formatos Soportados</h3>
+                    <ul class="feature-list">
+                        <li><strong>Video:</strong> MP4, MKV, WEBM, MOV, AVI, FLV, etc.</li>
+                        <li><strong>Audio:</strong> MP3, WAV, FLAC, M4A, OGG, AAC, OPUS.</li>
+                        <li><strong>Documentos:</strong> PDF (Scribd), DOCX, XLSX, TXT.</li>
+                        <li><strong>Comprimidos:</strong> ZIP, RAR, 7Z, TAR, GZ.</li>
+                        <li><strong>Streaming:</strong> M3U8, MPD, TS, M4S.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎵 Extracción de Audio</h3>
+                    <ul class="feature-list">
+                        <li>Conversión a MP3 desde YouTube y redes sociales.</li>
+                        <li>Calidad constante de 192kbps con libmp3lame.</li>
+                        <li>Eliminación automática del archivo de audio intermedio.</li>
+                        <li>Selección "Solo audio" al agregar una URL.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTENSIÓN DE NAVEGADOR -->
+        <section id="extension">
+            <h2 class="section-title">🌐 Extensión de Navegador</h2>
+            <p>La extensión de Chrome/Edge (Manifest V3) te permite capturar streams y enviarlos al gestor automáticamente.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📡 Funcionalidades</h3>
+                    <ul class="feature-list">
+                        <li><strong>Sniffer de red:</strong> Intercepta automáticamente peticiones .m3u8 y .mpd.</li>
+                        <li><strong>Heartbeat persistente:</strong> El Service Worker se mantiene vivo con alarms cada 30s + pings cada 25s.</li>
+                        <li><strong>Detección en Shadow DOM:</strong> Encuentra reproductores ocultos en componentes web.</li>
+                        <li><strong>Escaneo de scripts:</strong> Analiza el código de la página en busca de URLs de video.</li>
+                        <li><strong>Botón universal:</strong> Se inyecta automáticamente en sitios compatibles.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📋 Popup de Estado</h3>
+                    <ul class="feature-list">
+                        <li>Indicador de conexión: punto <span style="color: var(--success);">● verde</span> (conectado) / <span style="color: var(--danger);">● rojo</span> (desconectado).</li>
+                        <li>Muestra el estado del servidor local en :8765.</li>
+                        <li>Acceso rápido a las opciones de configuración.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERFAZ -->
+        <section>
+            <h2 class="section-title">🖥️ Interfaz de Usuario</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🎨 Diseño Premium</h3>
+                    <ul class="feature-list">
+                        <li>Tema oscuro profesional con colores vibrantes (púrpura, azul, magenta).</li>
+                        <li>Orbes animados flotantes en el fondo.</li>
+                        <li>Barra lateral con categorías y filtros.</li>
+                        <li>Transiciones suaves en botones y elementos.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📊 Gestión de Descargas</h3>
+                    <ul class="feature-list">
+                        <li>Tabla con selección múltiple mediante checkboxes.</li>
+                        <li>Ordenamiento por cualquier columna con indicadores ▲▼↕.</li>
+                        <li>Barra de progreso global en la parte inferior.</li>
+                        <li>Contador de descargas activas y velocidad actual.</li>
+                        <li>Buscador en tiempo real para filtrar la lista.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📂 Categorías Inteligentes</h3>
+                    <ul class="feature-list">
+                        <li><strong>Por tipo:</strong> Compressed, Programs, Videos, Music, Pictures, Documents.</li>
+                        <li><strong>Por estado:</strong> Completado, Sin completar, Con error.</li>
+                        <li><strong>Mover archivos:</strong> Arrastra elementos a categorías para organizarlos.</li>
+                        <li><strong>Cola Main:</strong> Descargas activas y pendientes.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔄 Historial y Sesión</h3>
+                    <ul class="feature-list">
+                        <li>Historial persistente de las últimas 300 descargas.</li>
+                        <li>Restauración automática de descargas activas/pausadas al reiniciar.</li>
+                        <li>Sincronización con el estado real de los archivos en disco.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📋 Diálogos Especiales</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>➕ Nueva Descarga</h4>
+                    <ul class="feature-list">
+                        <li>Campo de URL con menú contextual (clic derecho → Pegar).</li>
+                        <li>Checkbox "Convertir a MP3" para extracción de audio.</li>
+                        <li>Botón destacado "AGREGAR".</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>📋 Lote de URLs</h4>
+                    <ul class="feature-list">
+                        <li>Pega múltiples URLs (una por línea).</li>
+                        <li>Soporta http, https, ftp y magnet.</li>
+                        <li>Añade todas las válidas a la cola automáticamente.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>⚠️ Conflicto de Archivo</h4>
+                    <ul class="feature-list">
+                        <li>Opciones: Omitir, Crear copia, Reemplazar.</li>
+                        <li>Checkbox "Recordar decisión para toda la cola".</li>
+                        <li>Ventana con diseño claro y botones de colores.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>ℹ️ Propiedades</h4>
+                    <ul class="feature-list">
+                        <li>Muestra: estado, integridad, tamaño, ruta, URL, fechas, SHA-256.</li>
+                        <li>Doble clic en cualquier valor para copiarlo al portapapeles.</li>
+                        <li>Botón "Abrir link" para la URL original.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATAJOS -->
+        <section>
+            <h2 class="section-title">⌨️ Atajos de Teclado</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Domina la interfaz como un profesional con estos comandos rápidos:</p>
+            <div class="shortcuts">
+                <div class="shortcut-item"><span>Nueva Descarga</span> <kbd>Ctrl + N</kbd></div>
+                <div class="shortcut-item"><span>Pausar Selección</span> <kbd>Ctrl + P</kbd></div>
+                <div class="shortcut-item"><span>Reanudar Selección</span> <kbd>Ctrl + R</kbd></div>
+                <div class="shortcut-item"><span>Minimizar a Bandeja</span> <kbd>Ctrl + W</kbd></div>
+                <div class="shortcut-item"><span>Eliminar Tarea</span> <kbd>Supr</kbd></div>
+                <div class="shortcut-item"><span>Ver Propiedades</span> <kbd>Ctrl + I</kbd></div>
+                <div class="shortcut-item"><span>Seleccionar todo</span> <kbd>Ctrl + A</kbd></div>
+                <div class="shortcut-item"><span>Salir del Programa</span> <kbd>Alt + F4</kbd></div>
+            </div>
+        </section>
+
+        <!-- FUNCIONES AVANZADAS -->
+        <section>
+            <h2 class="section-title">🔧 Funciones Avanzadas</h2>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>1. Escaneo Profundo (Deep Scan)</h3>
+                <p>Cuando una URL no se resuelve con los métodos estándar, el <strong>Deep Scan</strong> ejecuta un análisis recursivo:</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li>Obtiene el HTML de la página con headers de navegador real.</li>
+                    <li>Desofusca código JavaScript empaquetado (Packer).</li>
+                    <li>Busca URLs de medios (m3u8, mpd, mp4) en scripts y atributos.</li>
+                    <li>Encuentra iframes embebidos y los escanea recursivamente (hasta nivel 2).</li>
+                    <li>Recolecta todos los streams encontrados y los presenta para descarga.</li>
+                </ol>
+                <div class="pro-tip">
+                    <strong>💡 Consejo:</strong> Usa el botón <strong>"Escanear sitio"</strong> en la barra de herramientas para activar el Deep Scan manualmente.
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>2. Motor Phantom para Scribd</h3>
+                <p>El motor "Aislamiento Nuclear Pro" usa Playwright (Chromium headless) para extraer documentos de Scribd:</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li><strong>Instalación automática:</strong> Si Playwright o Chromium no están instalados, se instalan automáticamente en primer uso.</li>
+                    <li><strong>Emulación screen:</strong> Fuerza <code>media="screen"</code> para evitar el bloqueo CSS de impresión.</li>
+                    <li><strong>Scroll atómico:</strong> 120 pasos con 500ms de latencia para forzar lazy loading.</li>
+                    <li><strong>Purga de basura:</strong> Elimina banners de registro, cookies y publicidad.</li>
+                    <li><strong>Renderizado PDF:</strong> Genera un PDF de alta fidelidad con las páginas reales del documento.</li>
+                </ol>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>3. FTP <span class="badge-new">v13</span></h3>
+                <p>Descarga archivos directamente desde servidores FTP:</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li>Copia la URL FTP completa (ej: <code>ftp://ftp.ejemplo.com/archivo.zip</code>).</li>
+                    <li>Pégala en el campo de URL (Ctrl+N → Nueva Descarga).</li>
+                    <li>Si el servidor requiere autenticación, incluye usuario:contraseña en la URL (<code>ftp://user:pass@servidor/archivo</code>).</li>
+                    <li>El gestor detecta automáticamente el protocolo FTP y maneja la descarga.</li>
+                    <li>Soporta reanudación parcial si el servidor lo permite.</li>
+                </ol>
+                <div class="pro-tip">
+                    <strong>💡 Nota:</strong> Puedes agregar URLs FTP junto con HTTP/HTTPS en el diálogo de <strong>Lote de URLs</strong>.
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>4. BitTorrent <span class="badge-new">v13</span></h3>
+                <p>Descarga archivos usando el protocolo BitTorrent (P2P):</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li><strong>Enlaces Magnet:</strong> Pega el magnet link directamente en el campo de URL. El gestor lo detecta automáticamente.</li>
+                    <li><strong>Archivos .torrent:</strong> Arrastra o selecciona el archivo .torrent desde tu disco.</li>
+                    <li>El motor libtorrent se encarga de conectar con los peers y descargar los datos.</li>
+                    <li>Puedes pausar y reanudar descargas torrent como cualquier otra descarga.</li>
+                    <li>Los torrents completados se verificarán automáticamente por integridad.</li>
+                </ol>
+                <div class="warn-box">
+                    <strong>⚠️ Importante:</strong> Las descargas P2P dependen de la disponibilidad de seeders. Si no hay seeders, la descarga permanecerá en espera. Asegúrate de tener una conexión estable.
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>5. Bypass de Acortadores</h3>
+                <p>El sistema detecta y salta automáticamente enlaces acortados:</p>
+                <ul class="feature-list">
+                    <li><strong>Acortadores soportados:</strong> AdFly, Ouo.io, Shorte.st, bit.ly, t.co, tinyurl.com, y más.</li>
+                    <li><strong>Personalizables:</strong> Añade tus propios dominios en Ajustes → Acortadores.</li>
+                    <li><strong>Resolución inteligente:</strong> Sigue redirecciones y busca URLs en scripts JS.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>6. Resolución Inteligente de URLs</h3>
+                <p>El gestor utiliza un motor en capas para resolver cualquier enlace:</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li><strong>Bypass de acortadores:</strong> Salta enlaces acortados automáticamente.</li>
+                    <li><strong>Resolvedores específicos:</strong> AnimeFLV, NekoAnime, Hianime, HentaiLA, TryEmbed, StreamTape, StreamWish, DoodStream, MixDrop, Mega, Playnixes, Medixiru, etc.</li>
+                    <li><strong>JS Unpacker:</strong> Desofusca código empaquetado.</li>
+                    <li><strong>yt-dlp:</strong> Para YouTube, Twitter, Instagram, TikTok, Vimeo, Twitch, etc.</li>
+                    <li><strong>Deep Scan:</strong> Escaneo recursivo de iframes.</li>
+                    <li><strong>Descarga directa:</strong> Fallback para URLs de archivos directos.</li>
+                </ol>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>7. Verificación de Integridad</h3>
+                <ul class="feature-list">
+                    <li><strong>SHA-256:</strong> Calcula el hash de cada archivo completado.</li>
+                    <li><strong>Verificación ZIP:</strong> Comprueba que los ZIP no estén corruptos.</li>
+                    <li><strong>Verificación RAR:</strong> Valida archivos RAR (requiere rarfile).</li>
+                    <li><strong>Validación de video:</strong> Verifica cabeceras de MP4, MKV, AVI, MOV.</li>
+                    <li><strong>Reparación:</strong> Trunca sectores corruptos y re-encola la descarga.</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Configuración Personalizada:</strong> En el panel de <em>Ajustes</em>, puedes configurar:
+                <ul style="margin-top: 10px; color: var(--text-muted);">
+                    <li>Límite de velocidad (KB/s)</li>
+                    <li>Segmentos por descarga (1–16)</li>
+                    <li>Descargas simultáneas</li>
+                    <li>Proveedor de IA (Claude/Groq/Ollama)</li>
+                    <li>API Keys (Claude, Groq, 1Fichier)</li>
+                    <li>Captura de portapapeles</li>
+                    <li>Servidor de navegador</li>
+                    <li>Acortadores personalizados</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- NATIVE MESSAGING -->
+        <section id="native-messaging">
+            <h2 class="section-title">🧩 Mensajería Nativa <span class="badge-new">v15</span></h2>
+            <p>El puente de mensajería nativa (Native Messaging) permite a la extensión del navegador comunicarse directamente con el gestor de descargas <strong>sin pasar por HTTP</strong>, usando un protocolo bidireccional stdin/stdout.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📋 Instalación</h3>
+                    <ol class="step-list" style="margin-top: 10px;">
+                        <li>Abre una terminal en la carpeta del proyecto.</li>
+                        <li>Ejecuta: <code>python native_messaging/register_host.py</code></li>
+                        <li>Esto registra el host nativo en el registro de Windows.</li>
+                        <li>Reinicia Chrome/Edge para que detecte el nuevo host.</li>
+                        <li>La extensión usará el bridge automáticamente cuando esté disponible.</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3>🔌 Ventajas sobre HTTP</h3>
+                    <ul class="feature-list">
+                        <li><strong>Baja latencia:</strong> Comunicación directa sin overhead HTTP.</li>
+                        <li><strong>No requiere servidor:</strong> Funciona incluso si el servidor Flask no está iniciado.</li>
+                        <li><strong>Bidireccional:</strong> La extensión puede recibir eventos del gestor en tiempo real.</li>
+                        <li><strong>Seguro:</strong> Solo la extensión autorizada puede comunicarse con el host.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>📌 Verificación:</strong> Después de instalar, abre el popup de la extensión. Si el punto está <span style="color: var(--success);">● verde</span>, la conexión funciona. Si está <span style="color: var(--danger);">● rojo</span>, verifica que el gestor esté corriendo y que hayas ejecutado <code>register_host.py</code>.
+            </div>
+        </section>
+
+        <!-- SERVIDOR FLASK -->
+        <section>
+            <h2 class="section-title">🌍 Servidor Local (Extensión)</h2>
+            <p>El gestor inicia automáticamente un servidor HTTP en <code>http://127.0.0.1:8765</code> para comunicarse con la extensión del navegador.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>📡 Endpoints de la API</h3>
+                    <ul class="feature-list">
+                        <li><code>/api/v1/status</code> — Estado del servidor.</li>
+                        <li><code>/api/v1/detect_media</code> — Detecta y agrega medios.</li>
+                        <li><code>/api/v1/process_stream</code> — Procesa streams HLS/DASH.</li>
+                        <li><code>/api/v1/download_batch</code> — Descarga por lotes.</li>
+                        <li><code>/api/v1/upload_assembled</code> — Sube archivos ensamblados.</li>
+                        <li><code>/api/v1/sync_browser_download</code> — Sincroniza descargas del navegador.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔄 Flujo de Datos</h3>
+                    <ol class="step-list" style="margin-top: 10px;">
+                        <li>La extensión detecta un stream en la página.</li>
+                        <li>Envía la URL al servidor Flask en :8765.</li>
+                        <li>El gestor resuelve, encola y descarga el archivo.</li>
+                        <li>La extensión recibe confirmación y actualiza el estado.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section>
+            <h2 class="section-title">⚙️ Configuración</h2>
+
+            <h3>Diálogo de Ajustes</h3>
+            <p>Accede desde el botón <strong>⚙️ Ajustes</strong> en la barra de herramientas o presiona el icono de engranaje en la esquina superior derecha. Aquí puedes configurar todas las opciones del gestor:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>📥 Descargas</h3>
+                    <ul class="feature-list">
+                        <li><strong>Límite de velocidad:</strong> KB/s (0 = sin límite).</li>
+                        <li><strong>Segmentos por descarga:</strong> 1–16 segmentos simultáneos.</li>
+                        <li><strong>Descargas simultáneas:</strong> Máximo de descargas ejecutándose al mismo tiempo.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🧠 Proveedor de IA</h3>
+                    <ul class="feature-list">
+                        <li><strong>Claude (Anthropic):</strong> API cloud con modelo claude-3-haiku. Requiere API Key.</li>
+                        <li><strong>Groq:</strong> API cloud rápida con modelo Llama 3.1 8B. Requiere API Key.</li>
+                        <li><strong>Ollama:</strong> Proveedor local. Ejecuta modelos en tu propia PC sin internet. Requiere Ollama instalado y corriendo en <code>http://localhost:11434</code>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔑 API Keys</h3>
+                    <ul class="feature-list">
+                        <li><strong>Claude API Key:</strong> De Anthropic Console.</li>
+                        <li><strong>Groq API Key:</strong> De Groq Console.</li>
+                        <li><strong>1Fichier API Key:</strong> Para descargas premium en 1Fichier.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔗 Avanzado</h3>
+                    <ul class="feature-list">
+                        <li><strong>Captura de portapapeles:</strong> Monitoriza el portapapeles para detectar URLs automáticamente.</li>
+                        <li><strong>Servidor navegador:</strong> Activa/desactiva el servidor Flask en :8765.</li>
+                        <li><strong>Acortadores personalizados:</strong> Añade dominios de acortadores que el sistema debe saltar automáticamente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px;">📄 Archivos de Configuración</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>config.json</h4>
+                    <p>Archivo de configuración principal. Se genera automáticamente al guardar los ajustes desde la UI.</p>
+                    <ul class="feature-list">
+                        <li><strong>AI Provider:</strong> Claude, Groq u Ollama (local) para análisis de errores.</li>
+                        <li><strong>API Keys:</strong> Claude, Groq y 1Fichier.</li>
+                        <li><strong>Descargas:</strong> Límite de velocidad, segmentos, simultáneas.</li>
+                        <li><strong>Acortadores:</strong> Lista personalizada de dominios a saltar.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>sesion.json</h4>
+                    <p>Persiste el estado de las descargas activas y pausadas para restaurarlas al reiniciar la aplicación.</p>
+                </div>
+                <div class="card">
+                    <h4>historial.json</h4>
+                    <p>Almacena el historial de las últimas 300 descargas completadas, con error o canceladas.</p>
+                </div>
+            </div>
+
+            <div class="pro-tip">
+                <strong>💡 Ollama Local:</strong> Para usar IA sin conexión a internet, instala <a href="https://ollama.com" style="color: var(--secondary);">Ollama</a>, descarga un modelo (ej: <code>ollama pull llama3.2</code>), y selecciona "Ollama" como proveedor en Ajustes. El modelo por defecto es <code>llama3</code>.
+            </div>
+        </section>
+
+        <!-- HISTORIAL DE VERSIONES -->
+        <section>
+            <h2 class="section-title">📜 Historial de Versiones</h2>
+            
+            <div class="version-history">
+                <div class="version-item">
+                    <h4><span class="tag">v15.0</span> Definitiva</h4>
+                    <p>🔴 Grabación de streams en vivo (Twitch, Kick, YouTube Live)<br>
+                    🔍 Escaneo profundo con Deep Scanner recursivo<br>
+                    🧩 Puente de mensajería nativa (Native Messaging)<br>
+                    🌐 Nuevos resolvers: NekoAnime, TryEmbed, Hianime, HentaiLA, Playnixes, Anime-Planet<br>
+                    📡 API v1 completa con endpoints de detección, proceso, lote y subida<br>
+                    🎨 Interfaz rediseñada con orbes animados y sidebar<br>
+                    📋 Diálogos premium: Escaneo, Lote, Conflicto, Propiedades, Colas<br>
+                    🔄 Verificación de integridad SHA-256 y reparación de sectores<br>
+                    ⚙️ Sistema de configuración con AI Providers (Claude/Groq/Ollama)</p>
+                </div>
+                <div class="version-item">
+                    <h4><span class="tag">v14.0</span> Social</h4>
+                    <p>📱 Botones de descarga en YouTube, X/Twitter, TikTok, Instagram<br>
+                    🎵 Extracción de audio MP3 192kbps<br>
+                    🖥️ Inyección universal en redes sociales<br>
+                    🎞️ Integración con AnimeAV1<br>
+                    📄 Motor Phantom para Scribd con instalación automática de Playwright<br>
+                    🔗 Bypass de acortadores (AdFly, Ouo, Shorte.st)<br>
+                    🧩 Soporte para Newsophon<br>
+                    🚀 Descarga segmentada con hasta 16 hilos</p>
+                </div>
+                <div class="version-item">
+                    <h4><span class="tag">v13.0</span> Universal</h4>
+                    <p>⚡ Motor de descarga multi-formato<br>
+                    🎬 Captura de HLS y DASH<br>
+                    🔌 Extensión de navegador Manifest V3<br>
+                    📦 Soporte para Mega.nz, 1Fichier, FTP, BitTorrent<br>
+                    🖥️ Interfaz CustomTkinter con tema oscuro</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TROUBLESHOOTING -->
+        <section id="troubleshooting">
+            <h2 class="section-title">🛠️ Resolución de Problemas</h2>
+            <p>Guía rápida para resolver los problemas más comunes:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🔴 Extensión no conecta</h3>
+                    <ul class="feature-list">
+                        <li>Verifica que el gestor esté corriendo (debe aparecer la ventana principal).</li>
+                        <li>Comprueba que el servidor esté activo en <code>http://127.0.0.1:8765</code>.</li>
+                        <li>Ejecuta <code>python native_messaging/register_host.py</code> para registrar el host nativo.</li>
+                        <li>Reinicia el navegador después de instalar la extensión.</li>
+                        <li>Abre el popup de la extensión — el punto debe estar <span style="color: var(--success);">verde</span>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>❌ FFmpeg no encontrado</h3>
+                    <ul class="feature-list">
+                        <li>Descarga FFmpeg desde <a href="https://ffmpeg.org/download.html" style="color: var(--secondary);">ffmpeg.org</a>.</li>
+                        <li>Extrae el archivo y agrega la carpeta <code>bin</code> al PATH del sistema.</li>
+                        <li>Verifica con <code>ffmpeg -version</code> en una terminal nueva.</li>
+                        <li>Reinicia la aplicación después de instalar FFmpeg.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>⛔ StreamWish / StreamTape no funcionan</h3>
+                    <ul class="feature-list">
+                        <li>Algunos sitios (StreamWish) requieren que <strong>reproduzcas el video en tu navegador</strong> primero para pasar el challenge de Cloudflare.</li>
+                        <li>StreamTape bloquea peticiones de Python. El gestor usa yt-dlp como alternativa.</li>
+                        <li>Si falla, intenta pegar la URL del embed directamente.</li>
+                        <li>Usa el botón <strong>"Escanear sitio"</strong> para activar el Deep Scan.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔄 Errores 401/403/410</h3>
+                    <ul class="feature-list">
+                        <li>Los enlaces de algunos servidores expiran (410). El gestor re-resuelve automáticamente hasta 2 veces.</li>
+                        <li>Si persiste, copia la URL del embed original y agrega esa en lugar de la directa.</li>
+                        <li>Para 1Fichier, asegúrate de tener una API Key configurada en Ajustes.</li>
+                        <li>Para Mega.nz, verifica que el enlace no haya sido eliminado por el usuario.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🐌 Descargas muy lentas</h3>
+                    <ul class="feature-list">
+                        <li>Aumenta el número de <strong>segmentos</strong> en Ajustes (hasta 16).</li>
+                        <li>Verifica que el <strong>límite de velocidad</strong> no esté activo (0 = sin límite).</li>
+                        <li>Reduce el número de <strong>descargas simultáneas</strong> si hay muchas activas.</li>
+                        <li>Para YouTube en Windows, el gestor usa cliente Android para evitar throttling.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📁 Archivos corruptos o incompletos</h3>
+                    <ul class="feature-list">
+                        <li>Usa la opción <strong>"Verificar integridad"</strong> en el menú contextual.</li>
+                        <li>Si el archivo está corrupto, la función <strong>"Reparar"</strong> trunca los sectores dañados y reanuda la descarga.</li>
+                        <li>Verifica que tengas suficiente espacio en disco.</li>
+                        <li>Para ZIPs corruptos, el gestor detecta automáticamente y sugiere reparación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pro-tip">
+                <strong>💡 Logs de diagnóstico:</strong> Si tienes un problema persistente, revisa la consola de Python para mensajes de error detallados. También puedes ejecutar scripts de diagnóstico en la carpeta <code>scratch/</code> para problemas específicos.
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Doloawerd Media Suite. Desarrollado por Gnz.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.5;">Versión 15.0 — Documentación completa de todas las funcionalidades.</p>
+        </footer>
+    </div>
+</body>
+</html>

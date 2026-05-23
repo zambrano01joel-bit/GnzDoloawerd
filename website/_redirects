@@ -2,5 +2,9 @@
 /*  /index.html  200
 
 # Redirecciones de descarga a GitHub Releases
-/download/windows  https://github.com/zambrano01joel-bit/GnzDoloawerd/releases/latest  301
-/download  https://github.com/zambrano01joel-bit/GnzDoloawerd/releases/latest  301
+/download/windows  https://github.com/zambrano01joel-bit/GnzDownload/releases/latest  301
+/download  https://github.com/zambrano01joel-bit/GnzDownload/releases/latest  301
+
+# Redirecciones a manuales
+/manual-usuario  /Manual_Usuario.html  301
+/manual-tecnico  /Manual_Tecnico.html  301

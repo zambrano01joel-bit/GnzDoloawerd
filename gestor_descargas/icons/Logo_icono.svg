@@ -1,0 +1,19 @@
+<svg width="256" height="256" viewBox="32 32 192 192" xmlns="http://www.w3.org/2000/svg">
+  <title>GnzDownload Icono</title>
+
+  <!-- Círculos decorativos exteriores -->
+  <circle cx="128" cy="128" r="108" fill="none" stroke="#7c3aed" stroke-width="3" opacity="0.2"/>
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.15"/>
+
+  <!-- Borde del ícono -->
+  <circle cx="128" cy="128" r="78" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+
+  <!-- Flecha de descarga -->
+  <rect x="121" y="82" width="14" height="42" rx="7" fill="#7c3aed"/>
+  <path d="M96 118 L128 158 L160 118" fill="none" stroke="#7c3aed" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="166" width="76" height="12" rx="6" fill="#7c3aed"/>
+
+  <!-- Arco de progreso bicolor -->
+  <path d="M128 50 A78 78 0 0 1 206 128" fill="none" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M50 128 A78 78 0 0 1 128 50" fill="none" stroke="#a855f7" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+</svg>

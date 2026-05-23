@@ -1,6 +1,16 @@
-# GnzDoloawerd
+# GnzDownload
 
 Descarga todo. Sin límites. Gestor de descargas multiplataforma con interfaz moderna. Captura videos HLS/DASH protegidos, graba streams en vivo, extrae contenido de redes sociales y administra tu cola de descargas con control total.
+
+---
+
+## 🌐 Sitio Web
+
+El sitio web oficial está desplegado en Cloudflare Pages:
+
+### **https://gnzdoloawerd.pages.dev**
+
+El botón **"Descargar .exe"** redirige automáticamente al último Release en GitHub.
 
 ---
 
@@ -36,14 +46,15 @@ pip install -r requirements.txt
 | **Grabación En Vivo** | ✅ Activo | Soporte nativo para Twitch, Kick y YouTube Live con estado "En Vivo" en tiempo real. |
 | **Shadow DOM Scan** | ✅ Activo | Detecta reproductores ocultos en capas profundas del DOM (reproductores modernos). |
 | **Soporte DASH (.mpd)** | ✅ Activo | Captura y procesamiento de flujos adaptativos DASH. |
+| **Botón Anti-Detection Voe** | ✅ Activo | Botón inteligente para Voe.sx con bypass de Datadome, auto-captura de HLS y envío al gestor. |
 
 ### Bugs Resueltos y Mejoras Recientes
 
-1. **Gestión de Identidad:** El gestor Python ahora utiliza los tokens de sesión del navegador para realizar descargas protegidas.
-2. **Finalización de Grabaciones:** Las grabaciones en vivo detenidas manualmente ahora se marcan como "Completadas" conservando los datos capturados.
-3. **Escaneo Profundo:** Panel flotante del navegador con botón de re-escaneo (🔄) para detectar medios en sitios dinámicos.
-4. **UI Live:** Nuevo indicador visual parpadeante y etiquetas de "LIVE" para flujos de streaming en tiempo real.
-5. **Fix Zilla-Networks:** Soporte para fMP4 en HLS (captura de segmento init `#EXT-X-MAP`). Resuelve el error de archivos descargados que no reproducen en AnimeAV1 y otros sitios.
+1. **Botón Anti-Detection Voe:** Nuevo botón que se inyecta en Voe.sx, verifica el estado del gestor, y captura automáticamente streams HLS cuando el usuario da PLAY.
+2. **HLS Fallback Inteligente:** Si el gestor no está disponible, el SW descarga en el navegador y sube al backend cuando se reconecta.
+3. **Filtro Anti-Falsos:** El auto-capture ahora solo captura videos reales (HLS/DASH/direct), ignorando iframe_video que confundía URLs de página con URLs de video.
+4. **Timeout de Captura Extendido:** Aumentado de 45s a 300s (5 min) para sitios con Datadome y múltiples anuncios.
+5. **Debounce Anti-Duplicados:** El botón usa debounce de 800ms para evitar enviar la misma descarga dos veces.
 
 ---
 
@@ -51,13 +62,17 @@ pip install -r requirements.txt
 
 ```
 edge_extension/
-├── manifest.json              ← Configuración MV3
-├── service_worker.js          ← Router + Sniffer de Red + Headers Capture
-├── content_media_search.js    ← Detector DOM (Shadow DOM + Script Scanning)
-├── youtube_integration.js     ← Botón descarga YouTube
-├── x_integration.js           ← Botón descarga X/Twitter
-├── animeav1_integration.js    ← Botón descarga AnimeAV1
-└── popup.html / popup.js      ← Interfaz del popup
+├── manifest.json                   ← Configuración MV3
+├── service_worker.js               ← Router + Sniffer de Red + Headers Capture
+├── content_media_search.js         ← Detector DOM (Shadow DOM + Script Scanning)
+├── antibot_integration.js          ← Botón anti-detection Voe (NUEVO)
+├── youtube_integration.js          ← Botón descarga YouTube
+├── x_integration.js                ← Botón descarga X/Twitter
+├── animeav1_integration.js         ← Botón descarga AnimeAV1
+├── universal_integration.js        ← Inyección universal
+├── content_link_capture.js         ← Captura de enlaces directos
+├── popup.html / popup.js           ← Interfaz del popup
+└── deepsearch.js                   ← Deep scan script
 ```
 
 ## 🌐 Plataformas Soportadas
@@ -71,13 +86,14 @@ edge_extension/
 | **Vimeo / Wistia** | ✅ Full | Captura de flujos corporativos protegidos. |
 | **TikTok / Instagram** | ✅ Full | Videos de feed y directos. |
 | **X / Twitter** | ✅ Full | Videos y GIFs con cabeceras de origen. |
+| **Voe.sx** | ✅ Full | Botón anti-Datadome con captura HLS automática. |
 | **Mega.nz** | ✅ Activo | Soporte nativo vía `mega.py` y Phantom bypass. |
 
 ---
 
 ## 🔗 Native Messaging — Auto-Lanzamiento
 
-Permite que la extensión inicie Doloawerd automáticamente si está cerrado.
+Permite que la extensión inicie GnzDownload automáticamente si está cerrado.
 
 ```powershell
 cd native_messaging
@@ -94,6 +110,7 @@ python register_host.py
 - **Streaming:** Motor de grabación continua para Twitch, Kick y directos de redes sociales.
 - **HLS fMP4:** Soporte para captura de segmentos init (#EXT-X-MAP) para reproductores como Zilla-Networks.
 - **UI:** Integración de estados "En Vivo" y panel flotante avanzado con detección de calidad.
+- **Voe:** Botón anti-Datadome con auto-captura HLS y envío al gestor.
 
 ### v14 (Mayo 2026) — Estabilización y X/Twitter
 - Fix crítico: `await sendToBackend` en service worker MV3.
@@ -104,3 +121,4 @@ python register_host.py
 ### v13.0 — Universal Social Integration
 - Motor universal de inyección y optimización MP3 192kbps.
 - Native Messaging (auto-lanzamiento desde el navegador).
+

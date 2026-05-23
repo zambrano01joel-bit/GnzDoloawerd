@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Doloawerd Download Helper",
+  "version": "1.0",
+  "description": "Una potente extensión de navegador para capturar flujos de video (HLS/DASH) y descargar diversos medios, con capacidades de detección avanzadas.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "declarativeNetRequest",
+    "tabs",
+    "unlimitedStorage",
+    "alarms",
+    "webRequest",
+    "downloads",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/16.png",
+      "32": "assets/icons/32.png",
+      "48": "assets/icons/48.png",
+      "128": "assets/icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/16.png",
+    "32": "assets/icons/32.png",
+    "48": "assets/icons/48.png",
+    "128": "assets/icons/128.png"
+  }
+}

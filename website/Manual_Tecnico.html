@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Técnico - Doloawerd Media Suite (v15.0)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --bg: #f8fafc;
+            --sidebar: #0f172a;
+            --text-dark: #0f172a;
+            --code-bg: #1e293b;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-dark); display: flex; }
+
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; color: var(--accent); letter-spacing: 1px; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 12px; }
+        .sidebar a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: color 0.3s; display: block; padding: 3px 0; }
+        .sidebar a:hover { color: white; }
+        .sidebar .sub-link { padding-left: 16px; font-size: 0.8rem; }
+
+        .sidebar .version-badge {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .main-content { margin-left: 280px; padding: 60px 80px; width: 100%; max-width: 1200px; }
+        
+        header { margin-bottom: 60px; }
+        .version-tag { background: var(--accent); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .tag-new {
+            display: inline-block;
+            background: var(--danger);
+            color: white;
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        h1 { font-size: 2.5rem; margin-top: 10px; }
+
+        section { margin-bottom: 80px; scroll-margin-top: 20px; }
+        h2 { font-size: 1.8rem; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; color: var(--sidebar); }
+        h3 { font-size: 1.3rem; margin: 25px 0 15px 0; color: var(--primary); }
+        h4 { font-size: 1.1rem; margin: 20px 0 10px 0; color: var(--accent); }
+
+        p { margin-bottom: 20px; color: #475569; line-height: 1.7; }
+
+        code { font-family: 'Fira Code', monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9rem; }
+        pre {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .api-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9rem; }
+        .api-table th { background: #f1f5f9; text-align: left; padding: 12px; border: 1px solid #e2e8f0; font-weight: 700; }
+        .api-table td { padding: 12px; border: 1px solid #e2e8f0; vertical-align: top; }
+
+        .note {
+            background: #fffbeb;
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+        }
+
+        .tech-stack { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+        .tech-item { background: #fff; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; }
+
+        .feature-list { list-style: none; margin: 15px 0; }
+        .feature-list li { margin-bottom: 10px; padding-left: 24px; position: relative; color: #475569; }
+        .feature-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        .flow-diagram {
+            background: var(--sidebar);
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .endpoint {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 10px 0;
+            font-family: 'Fira Code', monospace;
+        }
+        .endpoint .method {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .endpoint .method.post { background: var(--secondary); }
+        .endpoint .method.get { background: var(--primary); }
+        .endpoint .path { font-weight: 600; }
+        .endpoint .desc { font-family: 'Inter', sans-serif; color: #64748b; margin-top: 6px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Doloawerd Dev</h2>
+        <div class="version-badge">v15.0 Definitiva</div>
+        <ul>
+            <li><a href="#arquitectura">Arquitectura del Sistema</a></li>
+            <li><a href="#data-flow">Flujo de Datos</a></li>
+            <li><a href="#resolver-engine">Motor de Resolución</a></li>
+            <li><a href="#api">API REST Interna</a></li>
+            <li><a href="#extension">Extensión del Navegador</a></li>
+            <li><a href="#native-messaging">Native Messaging</a></li>
+            <li><a href="#live-engine">Live Stream Engine</a></li>
+            <li><a href="#phantom-engine">Motor Phantom (Scribd)</a></li>
+            <li><a href="#download-engine">Motor de Descarga</a></li>
+            <li><a href="#configuration">Sistema de Configuración</a></li>
+            <li><a href="#session">Gestión de Sesión</a></li>
+            <li><a href="#ui-architecture">Arquitectura UI</a></li>
+            <li><a href="#bypass">Bypass de Acortadores</a></li>
+            <li><a href="#integrity">Verificación de Integridad</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <span class="version-tag">STABLE v15.0</span>
+            <h1>Manual Técnico para Desarrolladores</h1>
+            <p>Documentación profunda de la arquitectura, protocolos y lógica de extracción.</p>
+        </header>
+
+        <!-- ===== 1. ARQUITECTURA ===== -->
+        <section id="arquitectura">
+            <h2>1. Arquitectura del Sistema</h2>
+            <p>Doloawerd opera bajo una arquitectura híbrida de microservicios locales con tres planos de comunicación. El sistema coordina un backend Python, una interfaz de escritorio Tkinter/CustomTkinter, una extensión de navegador Manifest V3 y un puente de mensajería nativa.</p>
+            
+            <div class="tech-stack">
+                <div class="tech-item">Python 3.10+</div>
+                <div class="tech-item">Flask 3.x</div>
+                <div class="tech-item">CustomTkinter</div>
+                <div class="tech-item">Playwright</div>
+                <div class="tech-item">aiohttp</div>
+                <div class="tech-item">yt-dlp</div>
+                <div class="tech-item">Chrome Ext MV3</div>
+                <div class="tech-item">libtorrent</div>
+            </div>
+
+            <h3>Componentes del Sistema</h3>
+            <div class="flow-diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                    DOLOAWERD MEDIA SUITE                        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌────────────────────┐    ┌──────────────────────────────┐     │
+│  │   Extensión MV3    │◄──►│      Native Messaging        │     │
+│  │  (Service Worker)  │    │   (stdin/stdout JSON)        │     │
+│  └────────┬───────────┘    └──────────────┬───────────────┘     │
+│           │                               │                      │
+│           │     HTTP :8765                │                      │
+│           ▼                               ▼                      │
+│  ┌─────────────────────────────────────────────────────────┐     │
+│  │               Flask API Server (captura.py)             │     │
+│  │  /agregar | /api/v1/* | OPTIONS handler | CORS          │     │
+│  └─────────────────────┬───────────────────────────────────┘     │
+│                        │                                         │
+│                        ▼                                         │
+│  ┌─────────────────────────────────────────────────────────┐     │
+│  │              GestorDescargas (gestor.py)                │     │
+│  │  Cola | Estados | Persistencia | Listeners | Threads    │     │
+│  └──┬──────────┬──────────┬──────────┬────────────────────┘     │
+│     │          │          │          │                           │
+│     ▼          ▼          ▼          ▼                           │
+│  ┌──────┐ ┌────────┐ ┌────────┐ ┌──────────┐                    │
+│  │ HTTP │ │ yt-dlp │ │ Mega   │ │ 1Fichier │                    │
+│  │segmen│ │ YouTube│ │ .nz    │ │ API/HTML │                    │
+│  └──────┘ └────────┘ └────────┘ └──────────┘                    │
+│     │          │          │          │                           │
+│     ▼          ▼          ▼          ▼                           │
+│  ┌──────┐ ┌────────┐ ┌────────┐ ┌──────────┐                    │
+│  │ FTP  │ │Torrent │ │Phantom │ │Shortlink │                    │
+│  │      │ │libtorr │ │Scribd  │ │ Bypass   │                    │
+│  └──────┘ └────────┘ └────────┘ └──────────┘                    │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐     │
+│  │              InterfazAvanzada (ui.py)                   │     │
+│  │  Treeview | Sidebar | Diálogos | Tray | Animaciones     │     │
+│  └─────────────────────────────────────────────────────────┘     │
+└─────────────────────────────────────────────────────────────────┘
+            </div>
+
+            <h3>Diagrama de Flujo de Control</h3>
+            <pre>
+[Navegador] → (Extension MV3) → [HTTP :8765 / Native Messaging]
+                                    ↓
+                            (Flask Server - captura.py)
+                                    ↓
+                            (GestorDescargas - gestor.py)
+                                    ↓
+                        ┌─── Resolver URL (extractor.py) ───┐
+                        │ 1. Shortlink Bypass               │
+                        │ 2. Site-specific resolvers        │
+                        │ 3. JS Unpacker                    │
+                        │ 4. yt-dlp extraction              │
+                        │ 5. Deep Scan (recursive iframe)   │
+                        │ 6. Direct download fallback       │
+                        └──────────────────────────────────┘
+                                    ↓
+                        (Download Engine - ThreadPool)
+                                    ↓
+                            (File System - disco)
+            </pre>
+        </section>
+
+        <!-- ===== 2. DATA FLOW ===== -->
+        <section id="data-flow">
+            <h2>2. Flujo de Datos Completo</h2>
+            
+            <h3>2.1 Adición de una URL</h3>
+            <pre>
+1. Usuario pega URL en UI  →  GestorDescargas.agregar()
+2.                         →  Detección y bypass de acortadores
+3.                         →  Detección de tipo (m3u8, doc, torrent, etc.)
+4.                         →  Resolución con extractor.py
+5.                         →  Creación de objeto Descarga
+6.                         →  Encendido en ThreadPoolExecutor
+7.                         →  Ejecución de descarga en hilo separado
+            </pre>
+
+            <h3>2.2 Flujo desde la Extensión</h3>
+            <pre>
+1. Service Worker intercepta petición .m3u8
+2. Content script detecta reproductor de video
+3. Mensaje → chrome.runtime.sendMessage()
+4. Service Worker → fetch POST a http://127.0.0.1:8765/api/v1/detect_media
+5. Flask recibe JSON con {url, sourcePageUrl, headers, is_live, ...}
+6. GestorDescargas.agregar() procesa y encola
+7. Respuesta JSON con downloadId
+            </pre>
+
+            <h3>2.3 Estados de la Máquina</h3>
+            <pre>
+                ┌──────────┐
+                │  En cola  │
+                └────┬─────┘
+                     │
+                     ▼
+             ┌──────────────┐
+             │ Descargando  │ ◄──── En Vivo (live streams)
+             └──────┬───────┘
+                    │
+           ┌────────┼────────┐
+           ▼        ▼        ▼
+      ┌────────┐ ┌──────┐ ┌──────┐
+      │Pausada │ │Compl.│ │Error │
+      └────────┘ └──────┘ └──────┘
+                        │
+                        ▼
+                    ┌─────────┐
+                    │Cancelada│
+                    └─────────┘
+            </pre>
+            <p>Los estados <strong>Completada, Error, Cancelada</strong> son finales. <strong>En Vivo</strong> es un estado especial de grabación de streams.</p>
+        </section>
+
+        <!-- ===== 3. RESOLVER ENGINE ===== -->
+        <section id="resolver-engine">
+            <h2>3. Motor de Resolución <span class="tag-new">v15</span></h2>
+            <p>El módulo <code>extractor.py</code> implementa una arquitectura en capas con resolutores específicos para cada plataforma, un desofuscador JS y un escáner recursivo de iframes.</p>
+
+            <h3>3.1 Capas de Resolución (orden de prioridad)</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Orden</th>
+                    <th>Mecanismo</th>
+                    <th>Descripción</th>
+                    <th>Módulo</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Bypass de acortadores</td>
+                    <td>Detecta y salta AdFly, Ouo, Shorte.st, etc.</td>
+                    <td><code>shortlink_resolver.py</code></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Corrección de URL</td>
+                    <td>Corrige typos comunes (streamtape, animeflv)</td>
+                    <td><code>corregir_url()</code></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Site-specific resolvers</td>
+                    <td>AnimeFLV, NekoAnime, Hianime, HentaiLA, TryEmbed</td>
+                    <td><code>_resolver_*()</code></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Embed conocidos</td>
+                    <td>StreamWish, StreamTape, Dood, MixDrop, Mega, Playnixes, Medixiru</td>
+                    <td><code>_es_embed_conocido()</code></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>JS Unpacker</td>
+                    <td>Desofusca código eval(p,a,c,k,e,d)</td>
+                    <td><code>_unpack_packer()</code></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>yt-dlp extraction</td>
+                    <td>YouTube, Twitter, Instagram, TikTok, Vimeo, Twitch</td>
+                    <td><code>extraer_con_ytdlp()</code></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Deep Scan</td>
+                    <td>Escaneo recursivo de iframes hasta depth=2</td>
+                    <td><code>DeepScanner</code></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Direct download</td>
+                    <td>Fallback si la URL parece un archivo directo</td>
+                    <td><code>resolver_url()</code></td>
+                </tr>
+            </table>
+
+            <h3>3.2 Site-Specific Resolvers</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Resolver</th>
+                    <th>Sitio</th>
+                    <th>Mecanismo</th>
+                    <th>Formato</th>
+                </tr>
+                <tr>
+                    <td><code>_resolver_animeflv</code></td>
+                    <td>animeflv.net</td>
+                    <td>Extrae JSON var videos → código de servidor → URL streamtape</td>
+                    <td>MP4 directo</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_nekoanime</code></td>
+                    <td>nekoanime.mx</td>
+                    <td>POST con nekocode → API → HLS endpoint temporal <span class="tag-new">v15</span></td>
+                    <td>HLS (m3u8)</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_tryembed</code></td>
+                    <td>tryembed.us.cc</td>
+                    <td>API /api/stream_data → token → /s/&lt;token&gt;.m3u8 <span class="tag-new">v15</span></td>
+                    <td>HLS (m3u8)</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_hianime</code></td>
+                    <td>hianime.ms</td>
+                    <td>Extrae data-server-url → resuelve servidores embebidos <span class="tag-new">v15</span></td>
+                    <td>HLS / MP4</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_hentaila</code></td>
+                    <td>hentaila.com</td>
+                    <td>Extrae mirrors {server, url} → prioriza mejores servidores <span class="tag-new">v15</span></td>
+                    <td>HLS / MP4</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_streamtape</code></td>
+                    <td>streamtape.com</td>
+                    <td>yt-dlp → fallback: extracción de innerHTML + construcción de /get_video</td>
+                    <td>MP4 directo</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_streamwish</code></td>
+                    <td>streamwish.to</td>
+                    <td>Fetch HTML + JS Packer unpack → m3u8/mp4</td>
+                    <td>HLS / MP4</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_dood</code></td>
+                    <td>dood.to</td>
+                    <td>pass_md5 → token → URL construida con expiración</td>
+                    <td>MP4 directo</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_mixdrop</code></td>
+                    <td>mixdrop.ag</td>
+                    <td>Fetch embed + JS Packer → variable wurl</td>
+                    <td>MP4 directo</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_mega</code></td>
+                    <td>mega.nz</td>
+                    <td>Normaliza múltiples formatos de URL → #!ID!KEY compatible</td>
+                    <td>Archivo cifrado</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_playnixes</code></td>
+                    <td>playnixes.com</td>
+                    <td>yt-dlp → fallback: headers completos → m3u8 CDN <span class="tag-new">v15</span></td>
+                    <td>HLS (m3u8)</td>
+                </tr>
+                <tr>
+                    <td><code>_resolver_animeplanet</code></td>
+                    <td>anime-planet.com</td>
+                    <td>Extrae iframe de YouTube → resuelve con yt-dlp <span class="tag-new">v15</span></td>
+                    <td>YouTube MP4</td>
+                </tr>
+            </table>
+
+            <h3>3.3 JS Unpacker <code>_unpack_packer()</code></h3>
+            <p>Implementa un desofuscador para el formato <code>eval(function(p,a,c,k,e,d))</code> usado por StreamWish, MixDrop y otros proveedores. El algoritmo:</p>
+            <ol style="margin-left: 20px; color: #475569;">
+                <li>Extrae la cadena codificada, los parámetros a, c, k y el separador.</li>
+                <li>Divide el array de palabras clave (k) por el separador.</li>
+                <li>Reemplaza cada token numerado (en base a) por su palabra clave.</li>
+                <li>Retorna el JavaScript desofuscado para buscar URLs.</li>
+            </ol>
+
+            <h3>3.4 Deep Scanner <code>DeepScanner</code></h3>
+            <div class="info-box">
+                <strong>Nuevo en v15.0:</strong> Escáner recursivo con max_depth=2 que busca medios en iframes y scripts.
+            </div>
+            <pre>
+class DeepScanner:
+    def scan(url, referer, depth=0):
+        1. _fetch_embed_html() — obtiene HTML con headers reales
+        2. _extraer_urls_de_html_embed() — busca en scripts y atributos
+           - Patrones: hls, file, source, url, src
+           - Extensiones: .m3u8, .mpd, .mp4, .ts, .m4s
+           - Rutas relativas para stream/hls/segments
+        3. Si depth &lt; max_depth: buscar iframes y escanear recursivamente
+        4. _agregar_resultado() — valida extensión y evita duplicados
+            </pre>
+
+            <h3>3.5 Corrección de URLs</h3>
+            <p>El sistema mantiene un diccionario de typos conocidos en <code>_TYPO_DOMINIOS</code>:</p>
+            <pre>
+_TYPO_DOMINIOS = {
+    "streabmtape.com": "streamtape.com",
+    "streamtabpe.com": "streamtape.com",
+    "streambtape.com": "streamtape.com",
+    # ... más variantes
+}
+            </pre>
+
+            <h3>3.6 Mega URL Normalization</h3>
+            <p><code>_resolver_mega()</code> y <code>_corregir_url_mega()</code> convierten TODOS los formatos de URL de Mega a un formato compatible con mega.py:</p>
+            <pre>
+Formatos soportados:
+  /embed/!ID!KEY → /#!ID!KEY
+  /#!ID!KEY      → /#!ID!KEY
+  /file/ID#KEY   → /#!ID!KEY
+  !ID!KEY        → /#!ID!KEY
+  ID#KEY         → /#!ID!KEY
+            </pre>
+        </section>
+
+        <!-- ===== 4. API REST ===== -->
+        <section id="api">
+            <h2>4. API REST Interna <span class="tag-new">v15</span></h2>
+            <p>El servidor Flask (puerto 8765) expone una API REST completa para la comunicación con la extensión del navegador. Todas las rutas soportan CORS y OPTIONS (preflight).</p>
+
+            <h3>4.1 CORS y Preflight</h3>
+            <p>El servidor implementa <code>after_request</code> para añadir headers CORS en todas las respuestas:</p>
+            <pre>
+@servidor.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type')
+    response.headers.add('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+    return response
+            </pre>
+            <p>Las peticiones OPTIONS (preflight) responden con 200 OK y los headers CORS, permitiendo que la extensión del navegador se comunique sin restricciones de origen cruzado.</p>
+
+            <h3>4.2 Soporte MPEG-DASH (mpd)</h3>
+            <div class="info-box">
+                <strong>MPEG-DASH</strong> es un formato de streaming adaptativo alternativo a HLS. Usa archivos de manifiesto <code>.mpd</code> (Media Presentation Description) que describen segmentos de video en múltiples calidades.
+            </div>
+            <p>El gestor detecta automáticamente manifiestos MPD en los mismos puntos que HLS:</p>
+            <ul class="feature-list">
+                <li><strong>Sniffer de red:</strong> El Service Worker intercepta peticiones <code>.mpd</code> junto con <code>.m3u8</code>.</li>
+                <li><strong>Deep Scan:</strong> Busca URLs <code>.mpd</code> en scripts, atributos y iframes.</li>
+                <li><strong>yt-dlp:</strong> Maneja la descarga y ensamblado de streams DASH automáticamente.</li>
+                <li><strong>FFmpeg:</strong> Remuxe los segmentos (iniciador + medios) a MP4 contenedor.</li>
+            </ul>
+            <p>Los streams DASH de sitios como Zilla-Networks usan fMP4 con segmentos de inicialización (<code>#EXT-X-MAP</code> en HLS o <code>Initialization</code> en MPD), manejados por yt-dlp.</p>
+
+            <h3>4.3 Re-resolución de URLs Expiradas</h3>
+            <p>Cuando una descarga falla con códigos 401, 403 o 410 (enlace expirado), el gestor ejecuta un mecanismo de re-resolución automática:</p>
+            <pre>
+_re_resolver_url(descarga):
+    1. Verificar si el error es 401/403/410 (link expirado)
+    2. Comprobar que la descarga tiene embed_url guardada
+    3. Verificar que el servidor está en la lista de auth:
+       servidores_con_auth = ["streamtape", "dood", "mixdrop",
+                              "newsophon", "streamwish", "voe", "filemoon"]
+    4. Llamar a resolver_url(embed_url) para obtener nueva URL
+    5. Si se obtiene nueva URL:
+       - Actualizar url, headers, referer de la descarga
+       - Reanudar descarga desde donde quedó (resume parcial)
+    6. Si falla: incrementar reintentos_resolver
+    7. Máximo 2 reintentos antes de marcar como Error definitivo
+            </pre>
+
+            <h3>4.4 Endpoints</h3>
+
+            <div class="endpoint">
+                <span class="method get">GET</span><span class="path">/api/v1/status</span>
+                <div class="desc">Estado del servidor. Retorna online status, message y activeDownloadsCount.</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span><span class="path">/api/v1/detect_media</span>
+                <div class="desc">Detecta y agrega un medio para descarga. Body JSON: {url, sourcePageUrl, referer, filename, audioOnly, headers, is_live}</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span><span class="path">/api/v1/process_stream</span>
+                <div class="desc">Procesa un stream HLS/DASH. Body JSON: {url/manifestUrl, sourcePageUrl, referer, filename, audioOnly, headers}</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span><span class="path">/api/v1/download_batch</span>
+                <div class="desc">Descarga por lotes. Body JSON: {sourcePageUrl, referer, items: [{url, filename, headers}]}</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span><span class="path">/api/v1/upload_assembled</span>
+                <div class="desc">Recibe un archivo de video ensamblado (multipart/form-data). Remuxea con FFmpeg si es necesario (TS → MP4). Body: file (File), filename (string), download_id (string).</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span><span class="path">/api/v1/sync_browser_download</span>
+                <div class="desc">Sincroniza descargas desde el navegador. Body JSON: {id, nombre, estado, progreso}</div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span><span class="path">/api/v1/download/&lt;download_id&gt;/status</span>
+                <div class="desc">Estado de una descarga específica por ID. Retorna id, url, nombre, estado, progreso, descargado, total, velocidad, error.</div>
+            </div>
+
+            <h3>4.5 Formato de Respuesta</h3>
+            <pre>
+{
+    "status": "success" | "error",
+    "downloadId": "uuid",
+    "message": "Descripción del resultado",
+    "downloadIds": ["uuid1", "uuid2"],  // Para /download_batch
+    "activeDownloadsCount": 3            // Para /status
+}
+            </pre>
+        </section>
+
+        <!-- ===== 5. EXTENSIÓN ===== -->
+        <section id="extension">
+            <h2>5. Extensión del Navegador (Manifest V3)</h2>
+            
+            <h3>5.1 Permisos</h3>
+            <pre>
+chrome.permissions: activeTab, storage, scripting, declarativeNetRequest,
+                    tabs, alarms, webRequest, downloads, webNavigation,
+                    nativeMessaging
+host_permissions: &lt;all_urls&gt;
+            </pre>
+
+            <h3>5.2 Architecture</h3>
+            <pre>
+service_worker.js (Router principal)
+    ├── chrome.alarms (keepalive cada 0.5 min)
+    ├── chrome.webRequest (sniffer .m3u8/.mpd)
+    ├── chrome.runtime.onMessage (IPC con content scripts)
+    └── fetch() a http://127.0.0.1:8765/api/v1/*
+
+Content Scripts:
+    ├── content_media_search.js — DOM + Shadow DOM + scripts
+    ├── content_script.js — Ping SW cada 25s
+    ├── content_link_capture.js — Links directos
+    ├── youtube_integration.js — Botón YouTube
+    ├── x_integration.js — Botón X/Twitter
+    ├── animeav1_integration.js — Botón AnimeAV1
+    └── universal_integration.js — Inyección universal
+
+Popup:
+    └── popup.html + popup.js — Estado (punto verde/rojo)
+            </pre>
+
+            <h3>5.3 Service Worker Keepalive</h3>
+            <p>El Service Worker de Manifest V3 se descarga después de ~30s de inactividad. Para evitarlo:</p>
+            <ol style="margin-left: 20px; color: #475569;">
+                <li><code>chrome.alarms.create("keepAlive", {periodInMinutes: 0.5})</code> — Despierta el SW cada 30s.</li>
+                <li><code>content_script.js</code> envía un ping <code>chrome.runtime.sendMessage({type: "ping"})</code> cada 25s desde cada pestaña.</li>
+                <li>El SW responde con <code>{type: "pong", activeDownloads}</code>.</li>
+            </ol>
+
+            <h3>5.4 HLS Capture</h3>
+            <pre>
+chrome.webRequest.onBeforeRequest.addListener(
+    (details) => {
+        if (details.url.includes('.m3u8')) {
+            captureStream(details);
+        }
+    },
+    {urls: ["&lt;all_urls&gt;"]}
+);
+            </pre>
+            <p>El sniffer intercepta todas las peticiones de red y filtra por extensión .m3u8 y .mpd, enviándolas al servidor Flask.</p>
+        </section>
+
+        <!-- ===== 6. NATIVE MESSAGING ===== -->
+        <section id="native-messaging">
+            <h2>6. Native Messaging Bridge <span class="tag-new">v15</span></h2>
+            <p>El puente de mensajería nativa permite a la extensión de Chrome comunicarse directamente con la aplicación Python sin pasar por HTTP, usando el protocolo stdin/stdout JSON de Native Messaging.</p>
+
+            <h3>6.1 Componentes</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Archivo</th>
+                    <th>Función</th>
+                </tr>
+                <tr>
+                    <td><code>native_messaging/com.doloawerd.app.json</code></td>
+                    <td>Manifiesto de host nativo para Chrome (paths, permisos)</td>
+                </tr>
+                <tr>
+                    <td><code>native_messaging/native_host.py</code></td>
+                    <td>Proceso bridge que lee JSON de stdin y escribe a stdout</td>
+                </tr>
+                <tr>
+                    <td><code>native_messaging/native_host.bat</code></td>
+                    <td>Wrapper de Windows para lanzar el script Python</td>
+                </tr>
+                <tr>
+                    <td><code>native_messaging/register_host.py</code></td>
+                    <td>Registra el host nativo en el registro de Windows</td>
+                </tr>
+            </table>
+
+            <h3>6.2 Protocolo</h3>
+            <pre>
+// Mensaje de la extensión → Python
+{
+    "type": "download",
+    "url": "https://...",
+    "filename": "video.mp4",
+    "referer": "https://..."
+}
+
+// Respuesta Python → Extensión (formato 4 bytes length + JSON)
+{
+    "status": "success",
+    "downloadId": "uuid",
+    "message": "Descarga iniciada"
+}
+            </pre>
+
+            <h3>6.3 Instalación</h3>
+            <pre>
+python native_messaging/register_host.py
+# Registra en HKCU\Software\Google\Chrome\NativeMessagingHosts\com.doloawerd.app
+            </pre>
+        </section>
+
+        <!-- ===== 6.5 TORRENT ENGINE ===== -->
+        <section id="torrent-engine">
+            <h2>6.5 Motor BitTorrent <span class="tag-new">v13</span></h2>
+            <p><code>torrent.py</code> implementa descargas P2P usando la librería <strong>libtorrent</strong> (v2.0+).</p>
+
+            <h3>6.5.1 Arquitectura</h3>
+            <pre>
+TorrentDownloader:
+    ├── __init__(url, destino, callback_progreso, callback_error, callback_completado)
+    ├── iniciar() → Crea sesión libtorrent, añade torrent/magnet
+    ├── pausar() → Pausa todos los peers
+    ├── reanudar() → Reanuda todos los peers
+    ├── cancelar() → Detiene y elimina la sesión
+    └── _monitor() → Loop de 1s que actualiza progreso
+            </pre>
+
+            <h3>6.5.2 Flujo de Descarga</h3>
+            <pre>
+1. Detectar tipo de entrada:
+   - URL magnet: → add_torrent(magnet_uri)
+   - Archivo .torrent: → leer bytes, add_torrent(torrent_info)
+   - URL http/https a .torrent: → download + add_torrent
+2. Configurar sesión:
+   - listen_port: 6881 (rango dinámico si ocupado)
+   - alert_mask: error, status, progress
+   - settings_pack: active_downloads, max_connections
+3. Loop de monitoreo:
+   - Obtener status del torrent cada 1s
+   - state: downloading → checking → finished → seeding
+   - Progreso: status.progress * 100
+   - Velocidad: status.download_rate / 1024 (KB/s)
+   - Peers: status.num_peers / status.num_seeds
+4. Al completar:
+   - Esperar a que termine el checking (hash check)
+   - Notificar callback_completado con la ruta del archivo
+            </pre>
+
+            <h3>6.5.3 Manejo de Estados</h3>
+            <table class="api-table">
+                <tr><th>Estado libtorrent</th><th>Estado interno</th></tr>
+                <tr><td>checking_resume_data</td><td>Descargando</td></tr>
+                <tr><td>checking_files</td><td>Verificando archivos</td></tr>
+                <tr><td>downloading_metadata</td><td>Obteniendo metadatos (magnet)</td></tr>
+                <tr><td>downloading</td><td>Descargando</td></tr>
+                <tr><td>finished</td><td>Completada (verificando)</td></tr>
+                <tr><td>seeding</td><td>Completada</td></tr>
+            </table>
+        </section>
+
+        <!-- ===== 6.6 FTP ENGINE ===== -->
+        <section id="ftp-engine">
+            <h2>6.6 Motor FTP <span class="tag-new">v13</span></h2>
+            <p><code>ftp.py</code> implementa descargas desde servidores FTP usando la librería estándar <code>ftplib</code>.</p>
+
+            <h3>6.6.1 Arquitectura</h3>
+            <pre>
+class DescargadorFTP:
+    def __init__(self, url, destino, ...)
+    def iniciar(self) → FTP, login, RETR
+    def pausar(self) → abort()
+    def reanudar(self) → FTP, login, REST + RETR
+    def cancelar(self) → quit()
+            </pre>
+
+            <h3>6.6.2 Flujo de Descarga</h3>
+            <pre>
+1. Parsear URL: ftp://[user:pass@]host[:port]/path
+2. Conectar: FTP(host, port, timeout=30)
+3. Login: user/pass o anonymous@
+4. Obtener tamaño: size(path)
+5. Descargar en bloques:
+   - socket.makefile('rb') para lectura binaria
+   - RETR path → callback por bloque de 64KB
+   - Actualizar progreso por bloque recibido
+6. Reanudación:
+   - Si archivo parcial existe: REST offset + RETR
+   - Escribir en modo append
+            </pre>
+
+            <h3>6.6.3 Manejo de Errores</h3>
+            <ul class="feature-list">
+                <li><strong>Timeout:</strong> Reintento de conexión hasta 3 veces.</li>
+                <li><strong>530 (login incorrecto):</strong> URL mal formada o credenciales inválidas.</li>
+                <li><strong>550 (no encontrado):</strong> Ruta incorrecta en el servidor.</li>
+                <li><strong>Conexión perdida:</strong> Reanudación automática si el servidor soporta REST.</li>
+            </ul>
+        </section>
+
+        <!-- ===== 7. LIVE ENGINE ===== -->
+        <section id="live-engine">
+            <h2>7. Live Stream Engine <span class="tag-new">v15</span></h2>
+
+            <h3>7.1 Detección de Live</h3>
+            <p>El sistema detecta streams en vivo mediante tres mecanismos:</p>
+            <ol style="margin-left: 20px; color: #475569;">
+                <li><strong>yt-dlp:</strong> Detecta <code>is_live=True</code> o <code>live_status == "is_live"</code>.</li>
+                <li><strong>Extensión:</strong> El content script envía <code>is_live: true</code> en el payload.</li>
+                <li><strong>Marcado manual:</strong> Resolvers específicos (Twitch, Kick) marcan <code>"is_live": true</code>.</li>
+            </ol>
+
+            <h3>7.2 Grabación de Live</h3>
+            <pre>
+Cuando is_live = True:
+  - Estado inicial: "En Vivo"  
+  - Progreso: 0% (sin progreso porcentual)
+  - Descarga: yt-dlp con formato best
+  - Al cancelar: los datos capturados se conservan como "Completada"
+  - El archivo resultante se busca por extensión .mp4, .mp3, .mkv, .webm
+            </pre>
+
+            <h3>7.3 Estados de Live</h3>
+            <pre>
+"En Vivo" → "Cancelada"  → Se conservan datos → "Completada" (con archivo parcial)
+"En Vivo" → "Completada" → Grabación finalizada exitosamente
+"En Vivo" → "Error"      → Fallo en la grabación
+            </pre>
+        </section>
+
+        <!-- ===== 8. PHANTOM ===== -->
+        <section id="phantom-engine">
+            <h2>8. Motor Phantom: Aislamiento Nuclear Pro</h2>
+            <p><code>phantom.py</code> — Extracción de alta fidelidad de documentos Scribd usando Playwright Chromium.</p>
+
+            <h3>8.1 Auto-instalación <code>_ensure_playwright()</code></h3>
+            <div class="info-box">
+                <strong>Fast path:</strong> Verifica que TANTO Chromium como chromium_headless_shell existan en disco via <code>os.path.exists()</code>.<br>
+                <strong>Fallback:</strong> Ejecuta <code>playwright install chromium</code> (idempotente) solo si falta alguno.
+            </div>
+            <pre>
+def _ensure_playwright():
+    1. Import playwright — si falla, pip install playwright
+    2. Verificar chromium executable_path + headless shell binary
+    3. Si falta → playwright install chromium (DEVNULL)
+    4. Return True/False
+            </pre>
+
+            <h3>8.2 Algoritmo de Extracción v2.1</h3>
+            <ol style="margin-left: 20px; color: #475569;">
+                <li><strong>Emulación de Pantalla:</strong> <code>page.emulate_media(media="screen")</code> para saltar el bloqueo <code>@media print</code>.</li>
+                <li><strong>Purga inicial:</strong> Elimina banners de cookies y modales con JavaScript.</li>
+                <li><strong>Scroll Atómico:</strong> 120 pasos con 500ms de latencia para activar lazy loading de imágenes.</li>
+                <li><strong>Forzado de visibilidad:</strong> Remueve clases <code>.not_visible</code>, fuerza <code>display:block; visibility:visible; opacity:1</code>.</li>
+                <li><strong>Migración de nodos:</strong> Mueve <code>.outer_page</code> a un <code>cleanContainer</code> preservando buffers de imagen.</li>
+                <li><strong>Purga de basura:</strong> Elimina <code>.promo_container, .ad_container, .between_page_ads</code>.</li>
+                <li><strong>Renderizado PDF:</strong> <code>page.pdf()</code> con 8.5"×11", sin margen, con print_background=true.</li>
+            </ol>
+        </section>
+
+        <!-- ===== 9. DOWNLOAD ENGINE ===== -->
+        <section id="download-engine">
+            <h2>9. Motor de Descarga</h2>
+
+            <h3>9.1 Descarga HTTP Segmentada</h3>
+            <p>El método <code>_descargar_http_segmentado()</code> en <code>gestor.py</code> usa aiohttp para descarga multihilo:</p>
+            <pre>
+1. HEAD request → detectar Content-Length y Accept-Ranges
+2. Si no soporta rangos → descarga en un solo stream
+3. Dividir archivo en N segmentos (min(segmentos, total/MB))
+4. Para cada segmento:
+   - SALTAR bytes ya descargados si existe archivo parcial
+   - GET con Range: bytes=inicio-fin
+   - Escribir en la posición exacta del archivo (r+b, seek)
+5. asyncio.gather() para lanzar todos los segmentos en paralelo
+6. Límite de velocidad configurable por segmento
+            </pre>
+
+            <h3>9.2 Mecanismo de Resume</h3>
+            <pre>
+1. _bytes_en_disco() — verifica tamaño real del archivo parcial
+2. Si offset > 0: intentar Range header
+3. Si servidor responde 206: reanudar desde offset
+4. Si no soporta Range: reiniciar desde 0
+5. Sincronizar bytes_resumidos con estado real en disco
+            </pre>
+
+            <h3>9.3 Límite de Velocidad</h3>
+            <pre>
+async def _limitar_velocidad(bytes_chunk, divisores):
+    if limite_kbps <= 0: return
+    bytes_por_segundo = (limite_kbps * 1024) / divisores
+    await asyncio.sleep(bytes_chunk / bytes_por_segundo)
+            </pre>
+
+            <h3>9.4 Errores y Re-resolución</h3>
+            <p>Si una descarga falla con 401, 403 o 410 (link expirado), el gestor re-resuelve la URL automáticamente hasta 2 veces usando la embed_url original.</p>
+            <pre>
+servidores_con_auth = [
+    "streamtape", "dood", "mixdrop",
+    "newsophon", "streamwish", "voe", "filemoon"
+]
+            </pre>
+
+            <h3>9.5 Descripción de Errores</h3>
+            <p>El método <code>_descripcion_error_descarga()</code> traduce códigos HTTP a mensajes legibles:</p>
+            <table class="api-table">
+                <tr><th>Código</th><th>Mensaje</th></tr>
+                <tr><td>400</td><td>solicitud inválida</td></tr>
+                <tr><td>401</td><td>requiere autenticación</td></tr>
+                <tr><td>403</td><td>acceso denegado por el servidor</td></tr>
+                <tr><td>404</td><td>archivo o endpoint no encontrado</td></tr>
+                <tr><td>410</td><td>enlace expirado</td></tr>
+                <tr><td>416</td><td>rango no válido para reanudar</td></tr>
+                <tr><td>429</td><td>límite de peticiones</td></tr>
+                <tr><td>502/503/504</td><td>error de gateway/proxy</td></tr>
+            </table>
+        </section>
+
+        <!-- ===== 10. CONFIGURATION ===== -->
+        <section id="configuration">
+            <h2>10. Sistema de Configuración</h2>
+            
+            <h3>10.1 config.json</h3>
+            <pre>
+{
+    "ai_provider": "claude" | "groq" | "ollama",
+    "claude_api_key": "sk-ant-...",
+    "groq_api_key": "gsk_...",
+    "groq_model": "llama-3.1-8b-instant",
+    "ollama_url": "http://localhost:11434/api/generate",
+    "ollama_model": "llama3",
+    "fichier_api_key": "...",
+    "servidor_navegador": true,
+    "captura_portapapeles": false,
+    "max_simultaneas": 3,
+    "segmentos": 6,
+    "limite_kbps": 0,
+    "acortadores_personalizados": ["adf.ly", "ouo.io"]
+}
+            </pre>
+
+            <h3>10.2 AI Error Analysis</h3>
+            <p>El método <code>_resolve_ai_error_details()</code> consulta al proveedor de IA configurado para analizar errores de descarga. Soporta:</p>
+            <ul class="feature-list">
+                <li><strong>Claude</strong> (Anthropic API) — modelo claude-3-haiku</li>
+                <li><strong>Groq</strong> (Groq API) — modelo configurable</li>
+                <li><strong>Ollama</strong> (local) — modelo configurable, formato JSON</li>
+            </ul>
+        </section>
+
+        <!-- ===== 11. SESSION ===== -->
+        <section id="session">
+            <h2>11. Gestión de Sesión</h2>
+            
+            <h3>11.1 sesion.json</h3>
+            <p>Persiste el estado de las descargas activas, pausadas y en cola. Se restaura al iniciar la aplicación.</p>
+            <pre>
+// Campos guardados de cada Descarga:
+{
+    "id", "url", "destino", "nombre", "estado",
+    "total", "descargado", "velocidad", "progreso",
+    "hash_sha256", "error", "creado", "terminado",
+    "bytes_resumidos", "embed_url", "referer",
+    "reintentos_resolver", "headers", "is_live"
+}
+            </pre>
+
+            <h3>11.2 Restauración</h3>
+            <pre>
+_restaurar_sesion():
+    1. Leer sesion.json
+    2. Para cada item:
+       - Crear objeto Descarga con estado corregido
+       - _sincronizar_estado_archivo(): verificar tamaño real en disco
+       - Si el archivo ya está completo → marcar como Completada
+       - Si estaba "Descargando" → restaurar como "Pausada"
+    3. Guardar sesión actualizada
+            </pre>
+
+            <h3>11.3 historial.json</h3>
+            <p>Mantiene las últimas 300 entradas de descargas completadas, con error o canceladas. Se usa para la vista de historial en la UI.</p>
+        </section>
+
+        <!-- ===== 11.5 THREAD SAFETY ===== -->
+        <section id="thread-safety">
+            <h2>11.5 Seguridad en Hilos (Thread Safety) <span class="tag-new">v15</span></h2>
+            <p>El gestor maneja múltiples descargas concurrentes, comunicación UI-backend y persistencia de estado. Para garantizar consistencia se implementan varios mecanismos:</p>
+
+            <h3>11.5.1 ThreadPoolExecutor</h3>
+            <pre>
+self.executor = ThreadPoolExecutor(
+    max_workers=max_simultaneas
+)
+            </pre>
+            <p>Cada descarga se ejecuta en un hilo separado del pool. El número máximo de workers se configura en Ajustes (por defecto 3). Las descargas en cola esperan hasta que un worker se libere.</p>
+
+            <h3>11.5.2 Locks de Estado</h3>
+            <pre>
+self._lock_descargas = threading.Lock()
+
+# Protege operaciones sobre el dict de descargas:
+with self._lock_descargas:
+    descarga.estado = "Pausada"
+    descarga.descargado = nuevo_valor
+    self._sesion_descargas[id] = descarga.__dict__
+            </pre>
+            <p>Todas las operaciones de lectura/escritura sobre <code>self._sesion_descargas</code> están protegidas por este lock para evitar condiciones de carrera cuando múltiples descargas actualizan su estado simultáneamente.</p>
+
+            <h3>11.5.3 Cola de UI (Queue + after)</h3>
+            <pre>
+self.cola_ui = queue.Queue()
+
+# Hilo de descarga:
+cola_ui.put(("actualizar", descarga_id, nuevo_estado))
+
+# Hilo principal (Tkinter):
+def _procesar_cola_ui():
+    try:
+        while True:
+            accion, *args = cola_ui.get_nowait()
+            if accion == "actualizar":
+                actualizar_treeview(args[0], args[1])
+    except queue.Empty:
+        pass
+    self.root.after(100, self._procesar_cola_ui)
+            </pre>
+            <p>Tkinter no es thread-safe — todas las actualizaciones de la UI deben ejecutarse desde el hilo principal. Por eso las descargas (en hilos secundarios) encolan las actualizaciones en una <code>queue.Queue</code>, y el hilo principal las procesa mediante <code>root.after()</code> cada 100ms.</p>
+
+            <h3>11.5.4 Persistencia Segura</h3>
+            <pre>
+_guardar_sesion():
+    with self._lock_descargas:
+        with open("sesion.json", "w") as f:
+            json.dump(datos, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+            </pre>
+            <p>La sesión se guarda bajo el lock y con <code>fsync</code> para asegurar que los datos lleguen a disco incluso si el programa se cierra inesperadamente.</p>
+        </section>
+
+        <!-- ===== 12. UI ===== -->
+        <section id="ui-architecture">
+            <h2>12. Arquitectura de la UI <span class="tag-new">v15</span></h2>
+            <p>La interfaz está construida con Tkinter (fallback) o CustomTkinter (preferido), con un sistema de colores premium y animaciones suaves.</p>
+
+            <h3>12.1 Componentes Principales</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Componente</th>
+                    <th>Función</th>
+                </tr>
+                <tr>
+                    <td><code>InterfazAvanzada</code></td>
+                    <td>Clase principal que orquesta todos los componentes</td>
+                </tr>
+                <tr>
+                    <td>Treeview (tabla)</td>
+                    <td>Lista de descargas con columnas: check, nombre, tipo, tamaño, progreso, estado, velocidad, tiempo, añadido</td>
+                </tr>
+                <tr>
+                    <td>Sidebar</td>
+                    <td>Filtros por categoría (Compressed, Programs, Videos, etc.) y estado (Completado, Error, etc.)</td>
+                </tr>
+                <tr>
+                    <td>Toolbar</td>
+                    <td>Botones de acción: Nueva descarga, Escanear, Reanudar, Pausar, Colas, Ajustes</td>
+                </tr>
+                <tr>
+                    <td>Orbes animados</td>
+                    <td>Canvas con 3 orbes multicapa que flotan sinusoidalmente como fondo decorativo</td>
+                </tr>
+                <tr>
+                    <td>Diálogos</td>
+                    <td>Nueva descarga, Escaneo, Lote, Conflicto, Propiedades, Colas, Ajustes</td>
+                </tr>
+                <tr>
+                    <td>Menú contextual</td>
+                    <td>Clic derecho sobre items: Abrir, Pausar, Eliminar, Mover a categoría, Copiar SHA256, Analizar error con IA</td>
+                </tr>
+            </table>
+
+            <h3>12.2 Animaciones</h3>
+            <pre>
+// Transiciones suaves en botones y sidebar
+_PASOS = 6-8 pasos
+_INTERVALO = 10-12ms
+Duración total: 60-96ms por animación
+
+_interpolar_color(c1, c2, t):
+    Interpola RGB entre dos colores hex
+    t=0 → c1, t=1 → c2
+            </pre>
+
+            <h3>12.3 Atajos de Teclado</h3>
+            <table class="api-table">
+                <tr><th>Atajo</th><th>Acción</th></tr>
+                <tr><td><code>Ctrl+N</code></td><td>Nueva descarga</td></tr>
+                <tr><td><code>Ctrl+P</code></td><td>Pausar selección</td></tr>
+                <tr><td><code>Ctrl+R</code></td><td>Reanudar selección</td></tr>
+                <tr><td><code>Ctrl+W</code></td><td>Minimizar a bandeja</td></tr>
+                <tr><td><code>Delete</code></td><td>Eliminar selección</td></tr>
+                <tr><td><code>Ctrl+I</code></td><td>Ver propiedades</td></tr>
+            </table>
+        </section>
+
+        <!-- ===== 13. BYPASS ===== -->
+        <section id="bypass">
+            <h2>13. Bypass de Acortadores</h2>
+            <p><code>shortlink_resolver.py</code> implementa la detección y resolución de URLs acortadas.</p>
+
+            <h3>13.1 Detección</h3>
+            <p><code>is_shortlink()</code> verifica contra una lista de patrones regex de acortadores conocidos más los dominios personalizados del usuario.</p>
+
+            <h3>13.2 Resolución</h3>
+            <pre>
+bypass_shortlink(url):
+    1. Si es acortador simple (bit.ly, t.co, tinyurl):
+       → follow redirects con HEAD
+    2. Si es acortador con anuncios (AdFly, Ouo):
+       a. GET con headers de navegador
+       b. follow redirects
+       c. Buscar URL en scripts JS:
+          - var url = '...'
+          - window.location.replace('...')
+          - window.location.href = '...'
+          - target_url = '...'
+       d. Retornar URL encontrada o última redirección
+            </pre>
+        </section>
+
+        <!-- ===== 14. INTEGRITY ===== -->
+        <section id="integrity">
+            <h2>14. Verificación de Integridad</h2>
+            <p><code>integridad.py</code> proporciona verificación post-descarga y reparación de archivos.</p>
+
+            <h3>14.1 Verificación por Tipo</h3>
+            <table class="api-table">
+                <tr><th>Extensión</th><th>Método</th></tr>
+                <tr><td>.zip</td><td><code>zipfile.testzip()</code> — busca archivos corruptos</td></tr>
+                <tr><td>.rar</td><td><code>rarfile.testrar()</code> — si rarfile está instalado</td></tr>
+                <tr><td>.mp4/.mkv/.avi/.mov</td><td>Verificación de cabecera (primeros 100 bytes)</td></tr>
+                <tr><td>Otros</td><td>Verificación de existencia y tamaño &gt; 0</td></tr>
+            </table>
+
+            <h3>14.2 Reparación</h3>
+            <pre>
+reparar_descarga(descarga_id):
+    1. Verificar que el archivo existe en disco
+    2. Calcular tamaño: retroceder 5% o 2MB
+    3. Truncar archivo en esa posición
+    4. Re-encolar descarga desde ese punto
+            </pre>
+        </section>
+
+        <!-- NOTA CRÍTICA -->
+        <div class="note">
+            <strong>Nota Crítica:</strong> Para la conversión a MP3, unión de segmentos HLS y remuxeo de streams, el sistema requiere que <code>ffmpeg.exe</code> esté disponible en el PATH del sistema. El gestor lo verifica con <code>shutil.which("ffmpeg")</code>.
+        </div>
+
+        <div class="note" style="border-left-color: var(--danger);">
+            <strong>StreamTape:</strong> Bloquea peticiones Python puras. La estrategia de resolución es: (1) yt-dlp como método principal, (2) fallback con headers completos de navegador y extracción de innerHTML, (3) construcción de URL /get_video con corrección de typos.
+        </div>
+
+        <div class="note" style="border-left-color: var(--secondary);">
+            <strong>Playwright Auto-install:</strong> El módulo Phantom instala automáticamente playwright + chromium en primer uso. Verifica que <strong>ambos</strong> binarios (Chromium regular y headless shell) estén en disco, ya que <code>p.chromium.launch(headless=True)</code> usa el headless shell.
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Doloawerd Tech. Documentación v15.0 Definitiva.</p>
+            <p style="font-size: 0.8rem; margin-top: 8px; opacity: 0.5;">Incluye todas las novedades de las versiones 14 y 15.</p>
+        </footer>
+    </main>
+</body>
+</html>
